@@ -1,0 +1,100 @@
+:host {
+    display: block;
+    max-width: 500px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+  }
+  
+  #div-form, 
+  #div-listaProduto {
+    border: 1px solid #e0e0e0;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  #div-form:hover, 
+  #div-listaProduto:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  #form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  input:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 6px rgba(40, 167, 69, 0.3);
+  }
+  
+  button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  #btn-add {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  #btn-add:hover {
+    background-color: #218838;
+  }
+  
+  #Limpar {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  #Limpar:hover {
+    background-color: #c82333;
+  }
+  
+  .div-item {
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+    animation: surgir 0.3s ease-out forwards;
+  }
+  
+  .div-item:hover {
+    transform: translateX(4px);
+  }
+  
+  .itemSelecionado {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    font-weight: bold;
+  }
+  
