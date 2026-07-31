@@ -1,12 +1,43 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-    
-</body>
-</html>
+<div id="div-form">
+    <h3>Cadastro Produto Saudáveis</h3>
+  
+    <form id="form-cadastro">
+      <label for="produto">Produto</label>
+      <input 
+        type="text" 
+        name="produto" 
+        id="produto" 
+        [(ngModel)]="produto1" 
+        placeholder="Digite seu produto aqui" 
+        required
+      >
+  
+      <label for="preco">Preço</label>
+      <input 
+        type="number" 
+        name="preco" 
+        id="preco" 
+        [(ngModel)]="valor1" 
+        placeholder="Digite o valor do produto" 
+        required
+      >
+  
+      <button type="button" id="btn-add" (click)="addProduto()">Adicionar</button>
+      <button type="button" id="Limpar" (click)="Limpar()">Limpar</button>
+    </form>
+  </div>
+  
+  
+  <div id="div-listaProduto">
+    <h3>Lista de Produtos</h3>
+  
+    @for (elem of listaProdutos; track elem.id_produto) {
+      <div class="div-item" [ngClass]="{ 'itemSelecionado': elem.statusSelecionado }">
+        <input type="checkbox" [(ngModel)]="elem.statusSelecionado">&nbsp;&nbsp;
+  
+        {{ elem.id_produto }} - {{ elem.produto }} - R$ {{ elem.valor }}
+      </div>
+    } @empty {
+      <div class="div-item">Nenhum Produto Cadastrado na lista até agora</div>
+    }
+  </div>
