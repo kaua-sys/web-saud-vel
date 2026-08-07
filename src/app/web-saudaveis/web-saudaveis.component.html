@@ -36,6 +36,16 @@
         <input type="checkbox" [(ngModel)]="elem.statusSelecionado">&nbsp;&nbsp;
   
         {{ elem.id_produto }} - {{ elem.produto }} - R$ {{ elem.valor }}
+  
+        <span class="btns-lista">
+          <a class="lnk-btn lnk-editar" (click)="prepararEdicao(elem)">
+            Editar
+          </a>
+  
+          <a class="lnk-btn lnk-excluir" (click)="excluirProduto(elem.id_produto)">
+            Excluir
+          </a>
+        </span>
       </div>
     } @empty {
       <div class="div-item">Nenhum Produto Cadastrado na lista até agora</div>
