@@ -1,53 +1,70 @@
+<!-- Container do formulário de cadastro -->
 <div id="div-form">
-    <h3>Cadastro Produto Saudáveis</h3>
-  
-    <form id="form-cadastro">
-      <label for="produto">Produto</label>
-      <input 
-        type="text" 
-        name="produto" 
-        id="produto" 
-        [(ngModel)]="produto1" 
-        placeholder="Digite seu produto aqui" 
-        required
-      >
-  
-      <label for="preco">Preço</label>
-      <input 
-        type="number" 
-        name="preco" 
-        id="preco" 
-        [(ngModel)]="valor1" 
-        placeholder="Digite o valor do produto" 
-        required
-      >
-  
+  <h3>Cadastro Produto Saudáveis</h3>
+
+  <form id="form-cadastro">
+    <!-- Campo para nome do produto -->
+    <label for="produto">Produto</label>
+    <input 
+      type="text" 
+      name="produto" 
+      id="produto" 
+      [(ngModel)]="produto1" 
+      placeholder="Digite seu produto aqui" 
+      required
+    >
+
+    <!-- Campo para o preço do produto -->
+    <label for="preco">Preço</label>
+    <input 
+      type="number" 
+      name="preco" 
+      id="preco" 
+      [(ngModel)]="valor1" 
+      placeholder="Digite o valor do produto" 
+      required
+    >
+
+    <!-- Alterna o botão dependendo do modo de edição -->
+    @if (!edit) {
       <button type="button" id="btn-add" (click)="addProduto()">Adicionar</button>
-      <button type="button" id="Limpar" (click)="Limpar()">Limpar</button>
-    </form>
-  </div>
-  
-  
-  <div id="div-listaProduto">
-    <h3>Lista de Produtos</h3>
-  
-    @for (elem of listaProdutos; track elem.id_produto) {
-      <div class="div-item" [ngClass]="{ 'itemSelecionado': elem.statusSelecionado }">
-        <input type="checkbox" [(ngModel)]="elem.statusSelecionado">&nbsp;&nbsp;
-  
-        {{ elem.id_produto }} - {{ elem.produto }} - R$ {{ elem.valor }}
-  
-        <span class="btns-lista">
-          <a class="lnk-btn lnk-editar" (click)="prepararEdicao(elem)">
-            Editar
-          </a>
-  
-          <a class="lnk-btn lnk-excluir" (click)="excluirProduto(elem.id_produto)">
-            Excluir
-          </a>
-        </span>
-      </div>
-    } @empty {
-      <div class="div-item">Nenhum Produto Cadastrado na lista até agora</div>
+    } @else {
+      <button type="button" id="btn-add" (click)="editar()">Salvar Edição</button>
     }
-  </div>
+
+    <!-- Botão para limpar toda a lista -->
+    <button type="button" id="Limpar" (click)="Limpar()">Limpar</button>
+  </form>
+</div>
+
+<!-- Container da lista de produtos -->
+<div id="div-listaProduto">
+  <h3>Lista de Produtos</h3>
+
+  <!-- Loop para exibir os produtos cadastrados -->
+  @for (elem of listaProdutos; track elem.id_produto) {
+    <div class="div-item" [ngClass]="{ 'itemSelecionado': elem.statusSelecionado }">
+      <!-- Checkbox para marcar o item como selecionado -->
+      <input type="checkbox" [(ngModel)]="elem.statusSelecionado">&nbsp;&nbsp;
+
+      <!-- Informações do produto (ID, Nome e Valor) -->
+      {{ elem.id_produto }} - {{ elem.produto }} - R$ {{ elem.valor }}
+
+      <!-- Botões de ação da lista -->
+      <span class="btns-lista">
+        <!-- Botão para carregar os dados no formulário e editar -->
+        <a class="lnk-btn lnk-editar" (click)="prepararEdicao(elem)">
+          Editar
+        </a>
+
+        <!-- Botão para remover o produto da lista -->
+        <a class="lnk-btn lnk-excluir" (click)="excluirProduto(elem.id_produto)">
+          Excluir
+        </a>
+      </span>
+    </div>
+  } @empty {
+    <!-- Mensagem mostrada quando não há nenhum produto na lista -->
+    <div class="div-item">Nenhum Produto Cadastrado na lista até agora</div>
+  }
+</div>
